@@ -1,0 +1,9 @@
+node_modules/
+.npm-cache/
+dist/
+client/dist/
+server/dist/
+server/data/
+tmp/
+.env
+.DS_Store
