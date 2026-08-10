@@ -25,6 +25,7 @@ This project is designed as a focused portfolio build for banking and card-produ
 - Monthly spending trend chart
 - Credit readiness tips
 - Admin dashboard with demo user, transaction, recommendation, and category metrics
+- Synthetic process-intelligence case study for the application journey after card selection, including DMAIC docs, Python/SQL analysis, and Tableau-ready artifacts
 
 ## How To Run Locally
 
@@ -88,3 +89,4 @@ The MVP is local-only by design. A later AWS deployment can use:
 - Implemented a transparent rules-based recommendation engine that maps income, student status, balance behavior, card goals, and spending categories to card types with user-facing explanations.
 - Added CSV transaction upload, spending category analysis, monthly trend charts, unusual spending alerts, and credit readiness tips.
 - Wrote Jest and Supertest coverage for recommendation logic and core API flows including auth, profile, transactions, and recommendations.
+- Built a synthetic Lean Six Sigma process-intelligence case study with Python, SQL, Tableau-ready CSVs, and controls documentation for simulated CreditPath application operations.

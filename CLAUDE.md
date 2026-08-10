@@ -33,3 +33,4 @@ This is the source workspace for CreditWise Mini, branded in the UI as **CreditP
 
 - First local MVP is implemented: local auth, profile, recommendations, manual/CSV transactions, charts, admin metrics, tests, and README.
 - Dev server uses a build-then-run backend script instead of a TypeScript watcher because the watcher was unstable in this workspace.
+- Added `process-intelligence/` as a synthetic Lean Six Sigma and analytics case study for CreditPath application operations. It includes deterministic Python data generation, SQL, DMAIC documentation, Tableau-ready CSV specs, tests, and an optional protected `/process-intelligence` frontend demo page.

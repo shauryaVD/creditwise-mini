@@ -1,23 +1,37 @@
 import request from "supertest";
 import { createApp } from "./app";
-import { createDatabase } from "./db";
+import { createDatabase, DbClient } from "./db";
 
-function app() {
-  return createApp(createDatabase(":memory:"));
+function testApp() {
+  const db = createDatabase(":memory:");
+  return { server: createApp(db), db };
 }
 
 async function signupAgent() {
-  const server = app();
+  const { server, db } = testApp();
   const signup = await request(server)
     .post("/api/auth/signup")
     .send({ name: "Test User", email: `test-${Date.now()}@example.com`, password: "password123" })
     .expect(201);
-  return { server, token: signup.body.token };
+  return { server, db, token: signup.body.token };
 }
 
 describe("CreditPath API", () => {
+  const databases: DbClient[] = [];
+
+  afterEach(() => {
+    while (databases.length) {
+      databases.pop()?.close();
+    }
+  });
+
+  function track<T extends { db: DbClient }>(app: T): T {
+    databases.push(app.db);
+    return app;
+  }
+
   it("signs up and logs in a demo user", async () => {
-    const server = app();
+    const { server } = track(testApp());
     await request(server)
       .post("/api/auth/signup")
       .send({ name: "Demo", email: "demo@example.com", password: "password123" })
@@ -33,7 +47,8 @@ describe("CreditPath API", () => {
   });
 
   it("creates and reads a profile", async () => {
-    const { server, token } = await signupAgent();
+    const { server, db, token } = await signupAgent();
+    databases.push(db);
     const profile = await request(server)
       .put("/api/profile")
       .set("Authorization", `Bearer ${token}`)
@@ -54,7 +69,8 @@ describe("CreditPath API", () => {
   });
 
   it("adds transactions and returns spending summary", async () => {
-    const { server, token } = await signupAgent();
+    const { server, db, token } = await signupAgent();
+    databases.push(db);
     await request(server)
       .post("/api/transactions")
       .set("Authorization", `Bearer ${token}`)
@@ -67,7 +83,8 @@ describe("CreditPath API", () => {
   });
 
   it("returns a recommendation after profile and transactions are present", async () => {
-    const { server, token } = await signupAgent();
+    const { server, db, token } = await signupAgent();
+    databases.push(db);
     await request(server)
       .put("/api/profile")
       .set("Authorization", `Bearer ${token}`)

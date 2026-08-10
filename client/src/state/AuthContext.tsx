@@ -31,6 +31,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       token,
       login: async (input) => {
         const data = await loginRequest(input);
+        setAuthToken(data.token);
         setUser(data.user);
         setToken(data.token);
         localStorage.setItem("creditpath_user", JSON.stringify(data.user));
@@ -38,12 +39,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       },
       signup: async (input) => {
         const data = await signupRequest(input);
+        setAuthToken(data.token);
         setUser(data.user);
         setToken(data.token);
         localStorage.setItem("creditpath_user", JSON.stringify(data.user));
         localStorage.setItem("creditpath_token", data.token);
       },
       logout: () => {
+        setAuthToken(null);
         setUser(null);
         setToken(null);
         localStorage.removeItem("creditpath_user");

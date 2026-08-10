@@ -7,3 +7,7 @@ server/data/
 tmp/
 .env
 .DS_Store
+process-intelligence/data/raw/*.csv
+process-intelligence/data/processed/*.csv
+process-intelligence/data/tableau/*.csv
+process-intelligence/tableau/dashboard-preview/*.svg

@@ -1,0 +1,4 @@
+# The data pipeline uses only the Python standard library.
+# Optional local tools:
+# pytest>=8.0.0
+# tableauhyperapi>=0.0.20000

@@ -7,6 +7,7 @@ import { Admin } from "./pages/Admin";
 import { Dashboard } from "./pages/Dashboard";
 import { Login } from "./pages/Login";
 import { Profile } from "./pages/Profile";
+import { ProcessIntelligence } from "./pages/ProcessIntelligence";
 import { Recommendations } from "./pages/Recommendations";
 import { Signup } from "./pages/Signup";
 import { Transactions } from "./pages/Transactions";
@@ -34,6 +35,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
           <Route path="/profile" element={<Protected><Profile /></Protected>} />
           <Route path="/transactions" element={<Protected><Transactions /></Protected>} />
           <Route path="/recommendations" element={<Protected><Recommendations /></Protected>} />
+          <Route path="/process-intelligence" element={<Protected><ProcessIntelligence /></Protected>} />
           <Route path="/admin" element={<Protected><Admin /></Protected>} />
         </Routes>
       </Router>

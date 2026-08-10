@@ -1,0 +1,19 @@
+project:
+  name: CreditPath Process Intelligence
+  data_classification: synthetic_simulated_only
+  random_seed: 4242
+  default_application_count: 50000
+  start_date: 2025-07-01
+  end_date: 2026-06-30
+targets:
+  cycle_time_sla_hours: 72
+  first_pass_yield_pct: 82
+  sla_compliance_pct: 90
+  abandonment_rate_pct: 8
+  quality_audit_pass_pct: 95
+  manual_review_rate_pct: 28
+  missing_document_rate_pct: 12
+control:
+  spc_grain: daily
+  queue_alert_hours: 48
+  qa_sample_rate_pct: 5
