@@ -32,6 +32,14 @@ describe("recommendCard", () => {
   it("recommends cashback for everyday top categories", () => {
     const result = recommendCard(baseProfile, summary("Groceries"));
     expect(result.cardType).toBe("Cashback");
+    expect(result.cards[0].cardType).toBe("Cashback");
+    expect(result.cards[0].applyUrl).toMatch(/^https:\/\//);
+  });
+
+  it("honours a cashback goal before a one-off travel spending signal", () => {
+    const result = recommendCard(baseProfile, summary("Travel"));
+    expect(result.cardType).toBe("Cashback");
+    expect(result.cards[0].cardType).toBe("Cashback");
   });
 
   it("recommends travel rewards when travel is the top category", () => {
@@ -42,5 +50,7 @@ describe("recommendCard", () => {
   it("prioritizes low interest when the user carries a balance", () => {
     const result = recommendCard({ ...baseProfile, carriesBalance: true }, summary("Groceries"));
     expect(result.cardType).toBe("Low Interest");
+    expect(result.cards[0].id).toBe("mbna-true-line");
+    expect(result.cards[0].estimatedInterestSavings).toBeGreaterThan(0);
   });
 });

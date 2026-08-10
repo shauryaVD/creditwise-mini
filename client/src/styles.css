@@ -37,3 +37,64 @@ button, input, select {
 .btn-secondary {
   @apply inline-flex items-center justify-center gap-2 rounded-md border border-line bg-white px-4 py-2 text-sm font-semibold text-ink transition hover:border-brand-600 hover:text-brand-700 disabled:cursor-not-allowed disabled:opacity-60;
 }
+
+.card-photo {
+  display: flex;
+  min-height: 168px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 8px;
+  background: radial-gradient(circle at top right, #ffffff, #edf3f9);
+  padding: 18px;
+  box-shadow: 0 20px 40px rgba(15, 35, 55, 0.16);
+}
+
+.card-photo img {
+  max-width: 100%;
+  max-height: 168px;
+  object-fit: contain;
+}
+
+.card-art {
+  position: relative;
+  min-height: 168px;
+  overflow: hidden;
+  border-radius: 8px;
+  padding: 18px;
+  color: white;
+  box-shadow: 0 20px 40px rgba(15, 35, 55, 0.22);
+}
+
+.card-art-shine {
+  position: absolute;
+  inset: -40% -20% auto auto;
+  width: 220px;
+  height: 220px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.card-art-blue {
+  background: linear-gradient(135deg, #013a8f, #0b72d9 52%, #18a3e8);
+}
+
+.card-art-orange {
+  background: linear-gradient(135deg, #ef5b16, #ff8a00 58%, #ffbd59);
+}
+
+.card-art-gold {
+  background: linear-gradient(135deg, #8c6a12, #c99d2e 55%, #f4dc88);
+}
+
+.card-art-black {
+  background: linear-gradient(135deg, #09111f, #1c3448 55%, #536b7f);
+}
+
+.card-art-slate {
+  background: linear-gradient(135deg, #20354f, #4b647e 55%, #8ea5ba);
+}
+
+.card-art-red {
+  background: linear-gradient(135deg, #6e1020, #b81f35 58%, #e45264);
+}

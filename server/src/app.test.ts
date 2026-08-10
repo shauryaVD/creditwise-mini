@@ -104,5 +104,7 @@ describe("CreditPath API", () => {
     const rec = await request(server).get("/api/recommendations").set("Authorization", `Bearer ${token}`).expect(200);
     expect(rec.body.recommendation.cardType).toBe("Cashback");
     expect(rec.body.recommendation.reasons.length).toBeGreaterThan(0);
+    expect(rec.body.recommendation.cards.length).toBeGreaterThan(3);
+    expect(rec.body.recommendation.cards[0].applyUrl).toMatch(/^https:\/\//);
   });
 });

@@ -48,6 +48,8 @@ export interface RecommendationResult {
   confidence: number;
   reasons: string[];
   readinessTips: string[];
+  cards: CardProductMatch[];
+  estimatedAnnualSavings: number;
 }
 
 export interface SpendingSummary {
@@ -56,4 +58,32 @@ export interface SpendingSummary {
   monthlyTrend: Array<{ month: string; total: number }>;
   topCategory: SpendingCategory | null;
   unusualAlert: string | null;
+}
+
+export interface CardProductMatch {
+  id: string;
+  issuer: string;
+  name: string;
+  network: string;
+  cardType: CardType;
+  annualFee: number;
+  purchaseRateLabel: string;
+  bestFor: string;
+  rewardSummary: string;
+  applyUrl: string;
+  officialUrl: string;
+  sourceLabel: string;
+  sourceVerifiedAt: string;
+  imageUrl?: string;
+  badges: string[];
+  art: {
+    tone: "blue" | "orange" | "gold" | "black" | "slate" | "red";
+    last4: string;
+  };
+  matchScore: number;
+  estimatedAnnualRewards: number;
+  estimatedInterestSavings: number;
+  estimatedAnnualValue: number;
+  fitReasons: string[];
+  caution: string;
 }
