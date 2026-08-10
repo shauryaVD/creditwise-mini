@@ -1,6 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { Navigate, Route, BrowserRouter as Router, Routes } from "react-router-dom";
+import { Navigate, Route, BrowserRouter as Router, Routes, useLocation } from "react-router-dom";
 import { AppShell } from "./ui/AppShell";
 import { AuthProvider, useAuth } from "./state/AuthContext";
 import { Admin } from "./pages/Admin";
@@ -19,8 +19,15 @@ function Protected({ children }: { children: React.ReactNode }) {
 }
 
 function PublicOnly({ children }: { children: React.ReactNode }) {
-  const { token } = useAuth();
-  return token ? <Navigate to="/dashboard" replace /> : children;
+  const { token, logout } = useAuth();
+  const location = useLocation();
+  const resetSession = new URLSearchParams(location.search).get("reset") === "1";
+
+  React.useEffect(() => {
+    if (resetSession && token) logout();
+  }, [logout, resetSession, token]);
+
+  return token && !resetSession ? <Navigate to="/dashboard" replace /> : children;
 }
 
 ReactDOM.createRoot(document.getElementById("root")!).render(

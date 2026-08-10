@@ -47,6 +47,8 @@ demo@creditpath.local
 password123
 ```
 
+Shareable walkthrough sign-in link that clears any existing demo session: `https://creditpath.onrender.com/login?reset=1`
+
 ## API Routes
 
 - `POST /api/auth/signup`
