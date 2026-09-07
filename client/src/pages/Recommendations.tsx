@@ -5,12 +5,26 @@ import { CardProductMatch, Recommendation, SpendingSummary } from "../types";
 export function Recommendations() {
   const [recommendation, setRecommendation] = useState<Recommendation | null>(null);
   const [spending, setSpending] = useState<SpendingSummary | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
-  useEffect(() => {
-    getRecommendation().then((data) => {
+  async function loadRecommendation() {
+    setIsLoading(true);
+    setLoadError(false);
+
+    try {
+      const data = await getRecommendation();
       setRecommendation(data.recommendation);
       setSpending(data.spending);
-    });
+    } catch {
+      setLoadError(true);
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    void loadRecommendation();
   }, []);
 
   const topCard = recommendation?.cards?.[0] ?? null;
@@ -34,9 +48,11 @@ export function Recommendations() {
         <div className="grid gap-0 lg:grid-cols-[1fr_1.15fr]">
           <div className="bg-ink p-8 text-white">
             <div className="text-sm font-semibold text-slate-300">Best current match</div>
-            <div className="mt-4 text-4xl font-bold">{topCard ? topCard.name : recommendation?.cardType ?? "Profile needed"}</div>
+            <div className="mt-4 text-4xl font-bold">
+              {topCard ? topCard.name : isLoading ? "Loading matches" : loadError ? "Matches unavailable" : recommendation?.cardType ?? "Profile needed"}
+            </div>
             <div className="mt-4 text-sm leading-6 text-slate-300">
-              {topCard?.issuer ?? "Complete your profile"} · {topCard?.network ?? "Transparent card path"}
+              {topCard?.issuer ?? (isLoading ? "Checking your profile" : loadError ? "Recommendation service" : "Complete your profile")} · {topCard?.network ?? "Transparent card path"}
             </div>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               <Metric label="Match score" value={`${topCard?.matchScore ?? recommendation?.confidence ?? 0}%`} />
@@ -45,6 +61,11 @@ export function Recommendations() {
             {topCard ? <CardArt card={topCard} featured /> : null}
           </div>
           <div className="p-6">
+            {loadError ? (
+              <div className="rounded-md border border-amber-200 bg-amber-50 p-4 text-sm text-amber-700" role="alert">
+                We could not load your ranked cards. Your profile has not changed. <button className="ml-1 font-bold underline" type="button" onClick={() => void loadRecommendation()}>Try again</button>
+              </div>
+            ) : null}
             <h2 className="text-lg font-bold">Why this recommendation</h2>
             <div className="mt-4 space-y-3">
               {(recommendation?.reasons ?? []).map((reason) => (
@@ -71,7 +92,7 @@ export function Recommendations() {
 
       <section className="panel p-5">
         <div className="grid gap-4 md:grid-cols-4">
-          <Metric label="Card path" value={recommendation?.cardType ?? "Profile needed"} light />
+          <Metric label="Card path" value={recommendation?.cardType ?? (isLoading ? "Loading" : loadError ? "Unavailable" : "Profile needed")} light />
           <Metric label="Monthly spend" value={`$${monthlySpend.toFixed(2)}`} light />
           <Metric label="Top category" value={spending?.topCategory ?? "No data"} light />
           <Metric label="Cards ranked" value={`${recommendation?.cards?.length ?? 0}`} light />
@@ -87,9 +108,8 @@ export function Recommendations() {
           <div className="text-sm font-semibold text-muted">Issuer data checked {topCard?.sourceVerifiedAt ?? "2026-08-10"}</div>
         </div>
         <div className="grid gap-4 xl:grid-cols-2">
-          {(recommendation?.cards ?? []).map((card, index) => (
-            <CardResult card={card} rank={index + 1} key={card.id} />
-          ))}
+          {isLoading ? <div className="rounded-md border border-line bg-white p-5 text-sm text-muted">Loading ranked card matches…</div> : null}
+          {(recommendation?.cards ?? []).map((card, index) => <CardResult card={card} rank={index + 1} key={card.id} />)}
         </div>
       </section>
     </div>
